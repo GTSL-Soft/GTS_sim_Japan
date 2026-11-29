@@ -23197,7 +23197,8 @@
           const pref = props.pref || "";
           const code = props.code || name;
           const damageMultiplier = isSpecial ? 1.5 : 1;
-          const cHit = Math.round(pop * areaRatio * 0.2 * damageMultiplier * stepCasualtyVariation);
+          const rawCasualties = pop * areaRatio * 0.2 * damageMultiplier * stepCasualtyVariation;
+          const cHit = rawCasualties < 1 ? Math.random() < rawCasualties ? 1 : 0 : Math.round(rawCasualties);
           const dHit = Math.round(hitAreaM2 * price * 0.3 * damageMultiplier);
           stepCasualties += cHit;
           stepDamage += dHit;
